@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,6 +19,11 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private float maxVerticalMove = 0.5f;
     [SerializeField] private float minZoom = 0.5f;
     [SerializeField] private float maxZoom = 2f;
+
+    [Header("Equipment")]
+    [SerializeField] private EquipmentManager equipmentManager;
+    [SerializeField] private string briefingItemID = "briefing";
+    public bool IsInspecting => isInspecting;
 
     [SerializeField] private CrowbarMinigame crowbarMinigame;
 
@@ -54,7 +60,6 @@ public class PlayerInteraction : MonoBehaviour
     private void Update()
     {
         if (crowbarMinigame != null && crowbarMinigame.IsActive) { return; }
-        if (activeRadio != null) { return; }
 
         if (!isInspecting)
         {
@@ -66,17 +71,13 @@ public class PlayerInteraction : MonoBehaviour
         }
     }
 
+
+    // Removing some functionality from this to accomodate new items
     public void OnInteract(InputValue value)
     {
         if (!value.isPressed) { return; }
 
         if (crowbarMinigame != null && crowbarMinigame.IsActive) { return; }
-
-        if (activeRadio != null)
-        {
-            EndRadioTuning();
-            return;
-        }
 
         // If already inspecting, take the item
         if (isInspecting)
@@ -85,23 +86,25 @@ public class PlayerInteraction : MonoBehaviour
             return;
         }
 
-        // Radios take priority when looking at an object with a RadioTuner.
-        if (currentRadio != null)
-        {
-            BeginRadioTuning(currentRadio);
-            return;
-        }
-
-        // Otherwise inspect the item we're looking at.
         if (currentItem != null)
         {
             BeginInspection(currentItem);
             return;
         }
 
+        // Locked objects need a crowbar
         if (currentCache != null)
         {
-            currentCache.Interact();
+            if (equipmentManager.IsEquipped(EquipmentType.Crowbar))
+            {
+                currentCache.Interact();
+            }
+            else
+            {
+                Debug.Log("I need something to break this lock open...");
+            }
+
+            return;
         }
     }
 
@@ -219,27 +222,22 @@ public class PlayerInteraction : MonoBehaviour
 
     private void BeginRadioTuning(RadioTuner radio)
     {
-        if (radio == null || isInspecting || activeRadio != null)
-            return;
+        if (radio == null || isInspecting || activeRadio != null) { return; }
 
-        if (!radio.BeginTuning(inspectionPoint))
-            return;
+        if (!radio.BeginTuning(inspectionPoint)) { return; }
 
         activeRadio = radio;
-        lookAction.Disable();
-        moveAction.Disable();
+
+        // Leave movement and camera turned on
     }
 
     private void EndRadioTuning()
     {
-        if (activeRadio == null)
-            return;
+        if (activeRadio == null) { return; }
 
         activeRadio.StopTuning();
         activeRadio = null;
         currentRadio = null;
-        lookAction.Enable();
-        moveAction.Enable();
     }
 
     public void BeginInspection(WorldItem item)
@@ -264,6 +262,9 @@ public class PlayerInteraction : MonoBehaviour
         originalPosition = item.transform.position;
         originalRotation = item.transform.rotation;
         originalParent = item.transform.parent;
+        
+        // Disable physics while we're holding the item | moved due to bugs when holding items
+        inspectedRigidbody = item.GetComponent<Rigidbody>();
 
         if (inspectedRigidbody != null)
         {
@@ -275,9 +276,9 @@ public class PlayerInteraction : MonoBehaviour
         moveAction.Disable();
 
         isInspecting = true;
-
-        // Disable physics while we're holding the item
-        inspectedRigidbody = item.GetComponent<Rigidbody>();
+        
+        // For first quest
+        if (item.ItemData.itemID == briefingItemID) { QuestManager.Instance?.ReportProgress("read_briefing"); }
 
         // Move item to inspection point
         item.transform.SetParent(inspectionPoint);
@@ -403,5 +404,38 @@ public class PlayerInteraction : MonoBehaviour
             moveAction.Disable();
             lookAction.Disable();
         }
+    }
+
+    public void OnUseEquipment(InputValue value)
+    {
+        if (!value.isPressed || isInspecting) { return; }
+        if (crowbarMinigame != null && crowbarMinigame.IsActive) { return; }
+        if (fishingController.IsFishing) { return; }
+
+        switch (equipmentManager.CurrentEquipment)
+        {
+            case EquipmentType.FishingRod:
+                fishingController.EnterFishingMode();
+                break;
+            case EquipmentType.Radio:
+                if (activeRadio != null)
+                {
+                    StopPortableRadio();
+                    return;
+                }
+
+                GameObject heldRadio = equipmentManager.GetHeldObject();
+
+                if (heldRadio == null) { return; }
+
+                RadioTuner tuner = heldRadio.GetComponentInChildren<RadioTuner>();
+                if (tuner != null) { BeginRadioTuning(tuner); }
+                break;
+        }
+    }
+
+    public void StopPortableRadio()
+    {
+        if (activeRadio != null) { EndRadioTuning(); }
     }
 }

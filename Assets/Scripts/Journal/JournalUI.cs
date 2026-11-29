@@ -71,7 +71,7 @@ public class JournalUI : MonoBehaviour
             TMP_Text row = Instantiate(objectivePrefab, objectiveContainer);
 
             int progress = questManager.GetProgress(objective);
-            int required = Mathf.Max(1, objective.requiredAmount);
+            int required = Mathf.Max(1, objective.requiredAmont);
             bool complete = questManager.IsObjectiveComplete(objective);
 
             string marker = complete ? "[X]" : "[ ]";

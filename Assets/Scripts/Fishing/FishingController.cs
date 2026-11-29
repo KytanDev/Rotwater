@@ -12,6 +12,7 @@ public class FishingController : MonoBehaviour
     [SerializeField] private FishBehaviour testFish;
     [SerializeField] private Transform playerCamera;
     [SerializeField] private PlayerInteraction playerInteraction;
+    [SerializeField] private EquipmentManager equipmentManager;
 
     [Header("Casting")]
     [SerializeField] private float chargeTime = 1.5f;
@@ -39,6 +40,7 @@ public class FishingController : MonoBehaviour
     [Header("State")]
     [SerializeField]
     private FishingState currentState = FishingState.Inactive;
+    public bool IsFishing => currentState != FishingState.Inactive;
 
     private float castPower;
     private bool isReeling;
@@ -139,8 +141,13 @@ public class FishingController : MonoBehaviour
     {
         if (currentState != FishingState.Inactive) { return; }
 
-        playerInput.SwitchCurrentActionMap("Fishing");
+        if (equipmentManager == null || !equipmentManager.IsEquipped(EquipmentType.FishingRod))
+        {
+            Debug.Log("Equip the fishing rod first!");
+            return;
+        }
 
+        playerInput.SwitchCurrentActionMap("Fishing");
         ChangeState(FishingState.Ready);
     }
 

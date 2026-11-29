@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67f9e28475ff2d04d8164fae92d247a9, type: 3}
+  m_Name: Q02_SpecimenCollection
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  questID: day1_q02
+  questTitle: Specimen Collection
+  description: Wet the fly for the first time!
+  objectives:
+  - objectiveID: reach_fishing_area
+    description: Get to the fishing area
+    objectiveType: 2
+    requiredItem: {fileID: 0}
+    requiredAmont: 1
+  - objectiveID: catch_trout
+    description: Catch a live trout
+    objectiveType: 0
+    requiredItem: {fileID: 0}
+    requiredAmont: 2
+  - objectiveID: reach_riverbank
+    description: Walk further downstream
+    objectiveType: 2
+    requiredItem: {fileID: 0}
+    requiredAmont: 1
+  - objectiveID: collect_dead_trout
+    description: Collect a deceased specimen
+    objectiveType: 0
+    requiredItem: {fileID: 0}
+    requiredAmont: 1
+  - objectiveID: return_to_station
+    description: Return to the station to perform research
+    objectiveType: 2
+    requiredItem: {fileID: 0}
+    requiredAmont: 1
