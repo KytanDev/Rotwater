@@ -94,6 +94,15 @@ public class QuestManager : MonoBehaviour
     }
 
     // Used by interactions, triggers and minigames. Reports successful completion of objective
+    // Check whether an interaction belongs to the current quest.
+    public bool CanReport(string id)
+    {
+        if (finished || activeQuest == null || string.IsNullOrEmpty(id)) return false;
+        foreach (var objective in activeQuest.objectives)
+            if (objective.objectiveID == id && objective.objectiveType != ObjectiveType.Collect && !IsObjectiveComplete(objective)) return true;
+        return false;
+    }
+
     public void ReportProgress(string objectiveID, int amount = 1)
     {
         if (activeQuest == null || finished || advancing) {  return; }

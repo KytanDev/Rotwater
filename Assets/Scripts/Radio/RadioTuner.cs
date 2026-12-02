@@ -96,6 +96,7 @@ public class RadioTuner : MonoBehaviour
 
         isTuning = true;
         Debug.Log("Radio in hand: mouse wheel to tune, E or Q to put back.");
+        CommunicationManager.Instance?.RegisterRadio(this, currentFrequencyTenths);
         CommunicationManager.Instance?.TryConnect(this);
         return true;
     }

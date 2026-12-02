@@ -277,6 +277,7 @@ public class FishingController : MonoBehaviour
         if (fishingLine.UpdateTenstion(tensionGain))
         {
             Debug.Log("LINE BROKEN!");
+            ExitFishingMode();
         }
     }
 
@@ -410,6 +411,7 @@ public class FishingController : MonoBehaviour
         // Return to the player action map so inspection can re use inputs
         playerInput.SwitchCurrentActionMap("Player");
 
+        inspectingCaughtFish = true;
         playerInteraction.BeginInspection(hookedFishObject);
 
     }

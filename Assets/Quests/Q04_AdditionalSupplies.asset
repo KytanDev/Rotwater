@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67f9e28475ff2d04d8164fae92d247a9, type: 3}
+  m_Name: Q04_AdditionalSupplies
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  questID: day1_q04
+  questTitle: Additional Supplies
+  description: 
+  objectives:
+  - objectiveID: reach_cache
+    description: Locate the supply cache
+    objectiveType: 2
+    requiredItem: {fileID: 0}
+    requiredAmont: 0
+  - objectiveID: open_cache
+    description: Break open the cache
+    objectiveType: 3
+    requiredItem: {fileID: 0}
+    requiredAmont: 0
+  - objectiveID: collect_flashlight
+    description: Collect the flashlight
+    objectiveType: 0
+    requiredItem: {fileID: 0}
+    requiredAmont: 0
+  - objectiveID: collect_knife
+    description: Collect the hunting knife
+    objectiveType: 0
+    requiredItem: {fileID: 0}
+    requiredAmont: 0
+  - objectiveID: collect_fuse
+    description: Collect the spare fuse
+    objectiveType: 0
+    requiredItem: {fileID: 0}
+    requiredAmont: 0
+  - objectiveID: report_cache
+    description: Contact your supervisor
+    objectiveType: 3
+    requiredItem: {fileID: 0}
+    requiredAmont: 0

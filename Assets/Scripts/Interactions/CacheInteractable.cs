@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using UnityEngine.Events;
 
 public class CacheInteractable : MonoBehaviour
 {
@@ -8,16 +9,18 @@ public class CacheInteractable : MonoBehaviour
     [SerializeField] private Transform contentsSpawnPoint;
     [SerializeField] private CrowbarMinigame crowbarMinigame;
 
+    [SerializeField] private string objectiveID;
+    [SerializeField] private UnityEvent onOpened;
     private bool isOpen;
 
     public bool IsOpen => isOpen;
 
     public void Interact()
     {
-        if (isOpen || crowbarMinigame == null)
+        if (isOpen || crowbarMinigame == null || (!string.IsNullOrEmpty(objectiveID) && !(QuestManager.Instance?.CanReport(objectiveID) ?? false)))
             return;
 
-        if (crowbarMinigame.IsActive || crowbarMinigame.IsBroken)
+        if (crowbarMinigame.IsActive)
             return;
 
         crowbarMinigame.Begin(OpenCache, OnMinigameFinished);
@@ -40,6 +43,8 @@ public class CacheInteractable : MonoBehaviour
                 contentsSpawnPoint.rotation
             );
         }
+        onOpened?.Invoke();
+        QuestManager.Instance?.ReportProgress(objectiveID);
     }
 
     private void OnMinigameFinished()

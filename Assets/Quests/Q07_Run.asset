@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67f9e28475ff2d04d8164fae92d247a9, type: 3}
+  m_Name: Q07_Run
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  questID: day1_q07
+  questTitle: RUN
+  description: 
+  objectives:
+  - objectiveID: escape_to_station
+    description: GET BACK TO THE STATION
+    objectiveType: 2
+    requiredItem: {fileID: 0}
+    requiredAmont: 0

@@ -28,6 +28,7 @@ public class PlayerInteraction : MonoBehaviour
     [SerializeField] private CrowbarMinigame crowbarMinigame;
 
     private WorldItem currentItem;
+    private StoryInteractable currentStory;
     private CacheInteractable currentCache;
     private RadioTuner currentRadio;
     private RadioTuner activeRadio;
@@ -53,8 +54,8 @@ public class PlayerInteraction : MonoBehaviour
 
         fishingController = GetComponent<FishingController>();
 
-        lookAction = playerInput.currentActionMap.FindAction("Look");
-        moveAction = playerInput.currentActionMap.FindAction("Move");
+        lookAction = playerInput.actions.FindActionMap("Player").FindAction("Look");
+        moveAction = playerInput.actions.FindActionMap("Player").FindAction("Move");
     }
 
     private void Update()
@@ -86,8 +87,16 @@ public class PlayerInteraction : MonoBehaviour
             return;
         }
 
+        if (currentStory != null)
+        {
+            StopPortableRadio();
+            currentStory.Interact();
+            return;
+        }
+
         if (currentItem != null)
         {
+            StopPortableRadio();
             BeginInspection(currentItem);
             return;
         }
@@ -97,6 +106,7 @@ public class PlayerInteraction : MonoBehaviour
         {
             if (equipmentManager.IsEquipped(EquipmentType.Crowbar))
             {
+                StopPortableRadio();
                 currentCache.Interact();
             }
             else
@@ -201,6 +211,7 @@ public class PlayerInteraction : MonoBehaviour
             return;
         }
 
+        currentStory = null;
         Ray ray = new Ray(
             playerCamera.transform.position,
             playerCamera.transform.forward
@@ -208,6 +219,7 @@ public class PlayerInteraction : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, interactionDistance))
         {
+            currentStory = hit.collider.GetComponentInParent<StoryInteractable>();
             currentItem = hit.collider.GetComponentInParent<WorldItem>();
             currentCache = hit.collider.GetComponentInParent<CacheInteractable>();
             currentRadio = hit.collider.GetComponentInParent<RadioTuner>();
@@ -255,6 +267,7 @@ public class PlayerInteraction : MonoBehaviour
         }
         if (isInspecting) { return; }
 
+        StopPortableRadio();
         inspectedItem = item;
         inspectingFish = item.GetComponent<FishBehaviour>() != null;
 

@@ -51,7 +51,8 @@ public class CrowbarMinigame : MonoBehaviour
 
     public void Begin(Action successCallback, Action finishedCallback)
     {
-        if (active || IsBroken) { return; }
+        if (active) { return; }
+        integrity = 100f;
 
         onSuccess = successCallback;
         onFinished  = finishedCallback;
