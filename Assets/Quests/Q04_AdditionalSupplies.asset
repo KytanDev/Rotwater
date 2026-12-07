@@ -20,29 +20,29 @@ MonoBehaviour:
     description: Locate the supply cache
     objectiveType: 2
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1
   - objectiveID: open_cache
     description: Break open the cache
     objectiveType: 3
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1
   - objectiveID: collect_flashlight
     description: Collect the flashlight
     objectiveType: 0
-    requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredItem: {fileID: 11400000, guid: fb0f1a4746df5634b97fa858e548dac6, type: 2}
+    requiredAmont: 1
   - objectiveID: collect_knife
     description: Collect the hunting knife
     objectiveType: 0
-    requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredItem: {fileID: 11400000, guid: 4012e7f1536156148a8a4a2478f9434d, type: 2}
+    requiredAmont: 1
   - objectiveID: collect_fuse
     description: Collect the spare fuse
     objectiveType: 0
-    requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredItem: {fileID: 11400000, guid: b3b655284b7483f48838d7c6d347c515, type: 2}
+    requiredAmont: 1
   - objectiveID: report_cache
     description: Contact your supervisor
     objectiveType: 3
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1

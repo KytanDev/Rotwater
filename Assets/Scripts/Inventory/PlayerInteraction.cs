@@ -22,7 +22,6 @@ public class PlayerInteraction : MonoBehaviour
 
     [Header("Equipment")]
     [SerializeField] private EquipmentManager equipmentManager;
-    [SerializeField] private string briefingItemID = "briefing";
     public bool IsInspecting => isInspecting;
 
     [SerializeField] private CrowbarMinigame crowbarMinigame;
@@ -30,6 +29,7 @@ public class PlayerInteraction : MonoBehaviour
     private WorldItem currentItem;
     private StoryInteractable currentStory;
     private CacheInteractable currentCache;
+    private ReadableDocument document;
     private RadioTuner currentRadio;
     private RadioTuner activeRadio;
     private WorldItem inspectedItem;
@@ -78,12 +78,29 @@ public class PlayerInteraction : MonoBehaviour
     {
         if (!value.isPressed) { return; }
 
+        if (DocumentUI.Instance != null && DocumentUI.Instance.IsOpen) { return; }
+
         if (crowbarMinigame != null && crowbarMinigame.IsActive) { return; }
 
         // If already inspecting, take the item
         if (isInspecting)
         {
             AddInspectedItemToInventory();
+            return;
+        }
+
+        if (document != null)
+        {
+            StopPortableRadio();
+            document.Read();
+
+            if (DocumentUI.Instance != null &&
+                DocumentUI.Instance.IsOpen)
+            {
+                lookAction.Disable();
+                moveAction.Disable();
+            }
+
             return;
         }
 
@@ -122,6 +139,17 @@ public class PlayerInteraction : MonoBehaviour
     {
         if (!value.isPressed)
             return;
+
+        // Close readable documents
+        if (DocumentUI.Instance != null && DocumentUI.Instance.IsOpen)
+        {
+            DocumentUI.Instance.Close();
+
+            lookAction.Enable();
+            moveAction.Enable();
+
+            return;
+        }
 
         if (activeRadio != null)
         {
@@ -203,19 +231,16 @@ public class PlayerInteraction : MonoBehaviour
 
     private void CheckForItem()
     {
-        if (crowbarMinigame != null && crowbarMinigame.IsActive)
-        {
-            currentItem = null;
-            currentCache = null;
-            currentRadio = null;
-            return;
-        }
-
+        currentItem = null;
+        currentCache = null;
+        currentRadio = null;
         currentStory = null;
-        Ray ray = new Ray(
-            playerCamera.transform.position,
-            playerCamera.transform.forward
-        );
+        document = null;
+
+        if (crowbarMinigame != null && crowbarMinigame.IsActive) { return; }
+        if (DocumentUI.Instance != null && DocumentUI.Instance.IsOpen) { return; }
+
+        Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
 
         if (Physics.Raycast(ray, out RaycastHit hit, interactionDistance))
         {
@@ -223,12 +248,9 @@ public class PlayerInteraction : MonoBehaviour
             currentItem = hit.collider.GetComponentInParent<WorldItem>();
             currentCache = hit.collider.GetComponentInParent<CacheInteractable>();
             currentRadio = hit.collider.GetComponentInParent<RadioTuner>();
-        }
-        else
-        {
-            currentItem = null;
-            currentCache = null;
-            currentRadio = null;
+            document = hit.collider.GetComponentInParent<ReadableDocument>();
+            Debug.Log("Looking at: " + hit.collider.gameObject.name);
+            Debug.Log("Document found: " + (document != null));
         }
     }
 
@@ -289,9 +311,6 @@ public class PlayerInteraction : MonoBehaviour
         moveAction.Disable();
 
         isInspecting = true;
-        
-        // For first quest
-        if (item.ItemData.itemID == briefingItemID) { QuestManager.Instance?.ReportProgress("read_briefing"); }
 
         // Move item to inspection point
         item.transform.SetParent(inspectionPoint);
@@ -390,7 +409,6 @@ public class PlayerInteraction : MonoBehaviour
         {
             Debug.Log("Inspection Cancelled.");
         }
-
     }
 
     private void ExitInspectionMode()
@@ -424,6 +442,7 @@ public class PlayerInteraction : MonoBehaviour
         if (!value.isPressed || isInspecting) { return; }
         if (crowbarMinigame != null && crowbarMinigame.IsActive) { return; }
         if (fishingController.IsFishing) { return; }
+        if (DocumentUI.Instance != null && DocumentUI.Instance.IsOpen) { return; }
 
         switch (equipmentManager.CurrentEquipment)
         {

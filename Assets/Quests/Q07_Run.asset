@@ -20,4 +20,4 @@ MonoBehaviour:
     description: GET BACK TO THE STATION
     objectiveType: 2
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1

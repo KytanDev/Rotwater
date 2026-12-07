@@ -16,18 +16,18 @@ MonoBehaviour:
   questTitle: The Distress Signal
   description: 
   objectives:
-  - objectiveID: reach_lodges
+  - objectiveID: reach_downstream
     description: Investigate downstream
     objectiveType: 2
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1
   - objectiveID: reach_cave
     description: Locate the cave
     objectiveType: 2
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1
   - objectiveID: examine_body
     description: Investigate the body
     objectiveType: 1
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1

@@ -20,4 +20,4 @@ MonoBehaviour:
     description: Lock the station door
     objectiveType: 1
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1

@@ -20,29 +20,29 @@ MonoBehaviour:
     description: Reach the relay station
     objectiveType: 2
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1
   - objectiveID: open_gate
     description: Pry open the boarded gate
     objectiveType: 3
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1
   - objectiveID: open_cabinet
     description: Open the electrical cabinet
     objectiveType: 3
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1
   - objectiveID: repair_relay
     description: Replace the fuse
     objectiveType: 1
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1
   - objectiveID: test_relay
     description: Attempt to contact your supervisor
     objectiveType: 3
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1
   - objectiveID: receive_distress
     description: Tune to the emergency frequency
     objectiveType: 3
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1

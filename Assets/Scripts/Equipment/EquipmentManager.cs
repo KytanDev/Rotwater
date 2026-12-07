@@ -30,6 +30,10 @@ public class EquipmentManager : MonoBehaviour
     [SerializeField] private CrowbarMinigame crowbarMinigame;
     [SerializeField] private PlayerInput playerInput;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip[] audioClips;
+
     private EquipmentSlot equippedSlot;
 
     public EquipmentType CurrentEquipment => equippedSlot != null ? equippedSlot.equipmentType : EquipmentType.None;
@@ -74,7 +78,17 @@ public class EquipmentManager : MonoBehaviour
 
         foreach (EquipmentSlot slot in equipmentSlots)
         {
-            if (slot.equipmentType != type) { continue; }
+            if (slot.equipmentType != type) 
+            { 
+
+                continue; 
+            }
+
+            if (audioSource != null && audioClips.Length > 0)
+            {
+                int index = 0;
+                audioSource.PlayOneShot(audioClips[index]);
+            }
 
             // Equipment has to be owned before we can use it
             if (InventoryManager.Instance == null || !InventoryManager.Instance.HasItem(slot.itemData))

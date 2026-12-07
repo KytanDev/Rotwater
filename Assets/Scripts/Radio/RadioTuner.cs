@@ -17,6 +17,10 @@ public class RadioTuner : MonoBehaviour
     [Tooltip("Adjust this to face radio towards player")]
     [SerializeField] private Vector3 heldLocalEulerAngles = Vector3.zero;
 
+    [Header("Audio Tuning")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip[] tuningClips;
+
     private int currentFrequencyTenths;
     private int minFrequencyTenths;
     private int maxFrequencyTenths;
@@ -144,7 +148,13 @@ public class RadioTuner : MonoBehaviour
             return;
 
         currentFrequencyTenths = newFrequency;
-        Debug.Log($"Radio frequency: {currentFrequencyTenths}");
+        
+        if (audioSource != null && tuningClips.Length > 0)
+        {
+            int index = Random.Range(0, tuningClips.Length);
+            audioSource.PlayOneShot(tuningClips[index]);
+        }
+
         RefreshDisplay();
         CommunicationManager.Instance?.UpdateRadioFrequency(this, currentFrequencyTenths);
     }

@@ -51,8 +51,16 @@ namespace StarterAssets
 		[Tooltip("How far in degrees can you move the camera down")]
 		public float BottomClamp = -90.0f;
 
-		// cinemachine
-		private float _cinemachineTargetPitch;
+        [Header("Footsteps")]
+        [SerializeField] private AudioSource footstepSource;
+        [SerializeField] private AudioClip[] footstepClips;
+        [SerializeField] private float walkInterval = 0.5f;
+        [SerializeField] private float sprintInterval = 0.3f;
+
+        private float footstepTimer;
+
+        // cinemachine
+        private float _cinemachineTargetPitch;
 
 		// player
 		private float _speed;
@@ -115,6 +123,7 @@ namespace StarterAssets
 			JumpAndGravity();
 			GroundedCheck();
 			Move();
+			Footsteps();
 		}
 
 		private void LateUpdate()
@@ -198,7 +207,31 @@ namespace StarterAssets
 			_controller.Move(inputDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
 		}
 
-		private void JumpAndGravity()
+        private void Footsteps()
+        {
+            Vector3 velocity = _controller.velocity;
+            velocity.y = 0f;
+
+            if (!Grounded || velocity.sqrMagnitude < 0.1f)
+            {
+                footstepTimer = 0f;
+                return;
+            }
+
+            footstepTimer -= Time.deltaTime;
+
+            if (footstepTimer <= 0f)
+            {
+                int index = Random.Range(0, footstepClips.Length);
+                footstepSource.PlayOneShot(footstepClips[index]);
+
+                footstepTimer = _input.sprint
+                    ? sprintInterval
+                    : walkInterval;
+            }
+        }
+
+        private void JumpAndGravity()
 		{
 			if (Grounded)
 			{

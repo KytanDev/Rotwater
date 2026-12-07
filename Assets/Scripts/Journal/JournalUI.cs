@@ -10,6 +10,10 @@ public class JournalUI : MonoBehaviour
     [SerializeField] private Transform objectiveContainer;
     [SerializeField] private TMP_Text objectivePrefab;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip[] clips;
+
     private QuestManager questManager;
     private bool isOpen;
 
@@ -37,19 +41,21 @@ public class JournalUI : MonoBehaviour
     public void ToggleJournal()
     {
         isOpen = !isOpen;
+        
         journalPanel.SetActive(isOpen);
 
         if (isOpen)
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-
+            audioSource.PlayOneShot(clips[1]);
             RefreshJournal();
         }
         else
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+            audioSource.PlayOneShot(clips[0]);
         }
     }
 

@@ -1,0 +1,37 @@
+=========================================================
+InteriorDesign_Retrò_NikyBNZ
+=========================================================
+
+Thank you for choosing this asset pack. This collection features 41 game-ready interior furniture assets designed with a retro aesthetic in mind.
+
+WHAT'S INCLUDED:
+----------------
+- Formats: FBX, GLTF/GLB, OBJ.
+- Texture Atlases: All 41 objects share only 2 texture atlases for optimal performance (1024x1024 and 1024x512).
+- Textures are embedded within the assets for immediate use, and also provided separately in the /Textures folder.
+
+TECHNICAL DETAILS:
+------------------
+- Pivot Points: Located at the base-center of every object for easy placement.
+- Optimization: Textures were carefully atlased to reduce draw calls, maintaining a retro-low-res feel (128/256/512 pixel density).
+
+AVAILABLE PACKAGES:
+-------------------
+1. FREE SAMPLER: Includes a few selected models with individual textures—perfect for checking the quality before committing.
+2. FULL ASSET PACK: Includes all 41 models in FBX/GLTF/OBJ formats with the atlased textures.
+3. SOURCE PACK: 3. SOURCE PACK: Includes the original .blend files, as well as the Photoshop (.psd) files for the texture atlases. 
+This allows you to fully customize textures and modify or duplicate objects to your heart's content.
+
+A NOTE ON PRICING:
+------------------
+This pack was initially intended to be free. However, I dedicated a significant amount of time to optimizing the meshes and creating the texture
+ atlases to ensure they are high-quality and performant. To support this work, I decided to set the price at the cost of a coffee. Thank you for your support!
+
+LICENSE:
+--------
+- Commercial Use: You are free to use these assets in your commercial projects (games, renderings, etc.).
+- Restrictions: You may not resell, redistribute, or repackage these assets "as is". 
+
+Enjoy creating!
+
+- NikyBNZ

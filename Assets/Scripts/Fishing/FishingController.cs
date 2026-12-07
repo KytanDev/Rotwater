@@ -31,6 +31,35 @@ public class FishingController : MonoBehaviour
     [SerializeField] private float counterStaminaDrain = 4f;
     [SerializeField] private float landingDistance = 3f;
 
+    [Header("Particle Effects")]
+    [SerializeField] private GameObject lureSplashFX;
+    [SerializeField] private GameObject fishBiteFX;
+    [SerializeField] private float particleHeightOffset = 0.02f;
+
+    [Header("Audio Sources")]
+    [SerializeField] private AudioSource fishingAudio;
+    [SerializeField] private AudioSource reelAudio;
+    [SerializeField] private AudioSource strainAudio;
+
+    [Header("Casting Audio")]
+    [SerializeField] private AudioClip shortCastClip;
+    [SerializeField] private AudioClip longCastClip;
+    [SerializeField] private AudioClip lureSplashClip;
+    [SerializeField, Range(0f, 1f)]
+    private float longCastThreshold = 0.5f;
+
+    [Header("Fish Audio")]
+    [SerializeField] private AudioClip fishBiteClip;
+    [SerializeField] private AudioClip missedBiteClip;
+    [SerializeField] private AudioClip hookSetClip;
+    [SerializeField] private AudioClip fishLandedClip;
+
+    [Header("Fishing Line Audio")]
+    [SerializeField] private AudioClip reelingClip;
+    [SerializeField] private AudioClip lineStrainClip;
+    [SerializeField] private AudioClip lineBreakClip;
+    [SerializeField] private float strainThreshold = 70f;
+
     private float biteTimer;
     private float hookTimer;
     private FishBehaviour hookedFish;
@@ -72,6 +101,8 @@ public class FishingController : MonoBehaviour
                 UpdateFighting();
                 break;
         }
+
+        UpdateFishingAudio();
     }
 
     public void OnCast(InputValue value)
@@ -161,7 +192,7 @@ public class FishingController : MonoBehaviour
         }
 
         StopAllCoroutines();
-
+        StopFishingAudio();
         fishingRod.ClearFly();
 
         castPower = 0f;
@@ -217,6 +248,14 @@ public class FishingController : MonoBehaviour
         {
             hookTimer = 0f;
 
+            if (fishingRod.ActiveFly != null)
+            {
+                Vector3 position = fishingRod.ActiveFly.transform.position;
+
+                SpawnEffect(fishBiteFX, position);
+                PlayWaterSound(fishBiteClip, position);
+            }
+
             ChangeState(FishingState.Bite);
 
             Debug.Log("BITE! Press RMB to set the hook!");
@@ -229,6 +268,7 @@ public class FishingController : MonoBehaviour
 
         if (hookTimer >= hookWindow)
         {
+            PlaySound(missedBiteClip);
             Debug.Log("Missed the bite!");
 
             biteTimer = 0f;
@@ -276,6 +316,8 @@ public class FishingController : MonoBehaviour
 
         if (fishingLine.UpdateTenstion(tensionGain))
         {
+            PlaySound(lineBreakClip);
+
             Debug.Log("LINE BROKEN!");
             ExitFishingMode();
         }
@@ -285,6 +327,11 @@ public class FishingController : MonoBehaviour
     {
         ChangeState(FishingState.Casting);
 
+        if (castPower >= longCastThreshold)
+            PlaySound(longCastClip);
+        else
+            PlaySound(shortCastClip);
+
         StartCoroutine(fishingRod.Cast(castPower, OnCastComplete));
     }
 
@@ -292,8 +339,17 @@ public class FishingController : MonoBehaviour
     {
         if (successful)
         {
+            if (fishingRod.ActiveFly != null)
+            {
+                Vector3 position = fishingRod.ActiveFly.transform.position;
+
+                SpawnEffect(lureSplashFX, position);
+                PlayWaterSound(lureSplashClip, position);
+            }
+
             biteTimer = 0f;
             ChangeState(FishingState.Waiting);
+
             Debug.Log("Fly landed on water.");
         }
         else
@@ -322,21 +378,12 @@ public class FishingController : MonoBehaviour
         Vector3 hookPosition = fishingRod.ActiveFly.transform.position;
 
         // Create a new fish for this catch.
-        hookedFish = Instantiate(
-            testFish,
-            hookPosition,
-            Quaternion.identity
-        );
+        hookedFish = Instantiate(testFish, hookPosition, Quaternion.identity);
 
         hookedFishObject = hookedFish.GetComponent<WorldItem>();
 
-        if (hookedFishObject == null ||
-            hookedFishObject.ItemData == null)
+        if (hookedFishObject == null || hookedFishObject.ItemData == null)
         {
-            Debug.LogError(
-                "Fish prefab needs WorldItem and ItemData!"
-            );
-
             Destroy(hookedFish.gameObject);
 
             hookedFish = null;
@@ -353,7 +400,7 @@ public class FishingController : MonoBehaviour
         fishingLine.ResetTension();
 
         ChangeState(FishingState.Fighting);
-
+        PlaySound(hookSetClip);
         Debug.Log($"Hooked {hookedFish.name}!");
     }
 
@@ -379,12 +426,6 @@ public class FishingController : MonoBehaviour
         currentState = newState;
     }
 
-    [ContextMenu("Test Enter Fishing Mode")]
-    private void TestEnterFishingMode()
-    {
-        EnterFishingMode();
-    }
-
     private void LandFish()
     {
         if (currentState != FishingState.Fighting) { return; }
@@ -397,7 +438,8 @@ public class FishingController : MonoBehaviour
         }
 
         ChangeState(FishingState.Landing);
-
+        StopFishingAudio();
+        PlaySound(fishLandedClip);
         isReeling = false;
         isRodRaised = false;
 
@@ -449,4 +491,75 @@ public class FishingController : MonoBehaviour
 
         return Vector3.Distance(playerPosition, fishPosition);
     }
+
+    private void UpdateFishingAudio()
+    {
+        bool canReel = currentState == FishingState.Waiting || currentState == FishingState.Fighting;
+
+        bool lineUnderStrain = currentState == FishingState.Fighting && fishingLine.CurrentTension >= strainThreshold;
+
+        UpdateLoop(reelAudio, reelingClip, canReel && isReeling);
+
+        UpdateLoop(strainAudio, lineStrainClip, lineUnderStrain);
+    }
+    #region Helpers
+    // Helper methods for particles and audio 
+    private void PlaySound(AudioClip clip)
+    {
+        if (fishingAudio == null || clip == null)
+            return;
+
+        fishingAudio.PlayOneShot(clip);
+    }
+
+    private void PlayWaterSound(AudioClip clip, Vector3 position)
+    {
+        if (clip == null)
+            return;
+
+        AudioSource.PlayClipAtPoint(clip, position);
+    }
+
+    private void SpawnEffect(GameObject prefab, Vector3 position)
+    {
+        if (prefab == null)
+            return;
+
+        position.y += particleHeightOffset;
+
+        Instantiate(prefab, position, Quaternion.identity);
+    }
+
+    private void UpdateLoop(
+        AudioSource source, AudioClip clip, bool shouldPlay)
+    {
+        if (source == null)
+            return;
+
+        if (!shouldPlay || clip == null)
+        {
+            if (source.isPlaying)
+                source.Stop();
+
+            return;
+        }
+
+        if (source.clip != clip)
+            source.clip = clip;
+
+        source.loop = true;
+
+        if (!source.isPlaying)
+            source.Play();
+    }
+
+    private void StopFishingAudio()
+    {
+        if (reelAudio != null)
+            reelAudio.Stop();
+
+        if (strainAudio != null)
+            strainAudio.Stop();
+    }
+    #endregion
 }

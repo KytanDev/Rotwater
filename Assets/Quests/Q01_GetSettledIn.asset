@@ -25,17 +25,17 @@ MonoBehaviour:
   - objectiveID: collect_rod
     description: Collect the fishing rod
     objectiveType: 0
-    requiredItem: {fileID: 0}
+    requiredItem: {fileID: 11400000, guid: a03461d3dbf25364da56a9739e9cfaf0, type: 2}
     requiredAmont: 1
   - objectiveID: collect_radio
     description: Collect the handheld radio
     objectiveType: 0
-    requiredItem: {fileID: 0}
+    requiredItem: {fileID: 11400000, guid: 3d56d73c44440a64e91b8f3530a2b3f4, type: 2}
     requiredAmont: 1
   - objectiveID: collect_crowbar
     description: Collect the crowbar
     objectiveType: 0
-    requiredItem: {fileID: 0}
+    requiredItem: {fileID: 11400000, guid: 4e59ab1b5b0615546b962af9d30b1cc2, type: 2}
     requiredAmont: 1
   - objectiveID: contact_supervisor
     description: Establish Radio Contact

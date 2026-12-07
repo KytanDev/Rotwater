@@ -20,19 +20,19 @@ MonoBehaviour:
     description: Examine the deceased trout
     objectiveType: 1
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1
   - objectiveID: examine_live_trout
     description: Examine the healthy specimens
     objectiveType: 0
-    requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredItem: {fileID: 11400000, guid: 98eeb4bffc334c145b75ea1949109382, type: 2}
+    requiredAmont: 1
   - objectiveID: record_findings
     description: Record your findings
     objectiveType: 1
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1
   - objectiveID: report_findings
     description: Contact your supervisor
     objectiveType: 3
     requiredItem: {fileID: 0}
-    requiredAmont: 0
+    requiredAmont: 1
